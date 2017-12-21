@@ -6,7 +6,7 @@
   * Check that the web server and database servers are alive. 
   * Check that IIS and website are up
   * Check that SQL Server is alive - check the service and run a query
-  * [More Information](#SFOL Web)
+  * [More Information](#sfol-web)
 
 
 * Are all the SFOL services up?
