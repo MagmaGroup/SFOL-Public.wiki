@@ -1,4 +1,1 @@
-Welcome to the PublicTest wiki!
-
-
-Yo Yo Yo - this a public repe!!
+Welcome to he public Shopfloor-Online in Magma Group.
