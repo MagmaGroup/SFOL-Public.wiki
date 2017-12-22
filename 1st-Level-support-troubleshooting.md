@@ -1,81 +1,64 @@
 ## General
+This article contains data for 1st level troubleshooting of a SFOL environment.
 
-## Sanity Check
-### Basic Stuff
-* Browse to SFOL from IE - is it up?  NO?!
-  * Check that the web server and database servers are alive. 
-  * Check that IIS and website are up
-  * Check that SQL Server is alive - check the service and run a query
-  * [More Information](#sfol-web)
+## 1. Know your servers
+Usually, there's one Database Server (Which only hosts SQL Server) and one Application/Web Server (Which hosts the web application and other services). 
 
+Before moving forward, make sure that these servers are up and running and that they are responsive. PING, RDP - preferably from the application server to the database server.
 
-* Are all the SFOL services up?
-  * UDI?
-  * OPC Data Service?
-  * OPC Client Service (or services)?
-  * Print Manager?
-
-* OPC Server/PLCs
-  * Is Kepware up?
-  * Can you see data in the PLCs? on Quick Client?
-
-### Advanced Stuff
+```
+If any computer is down, unresponsive or if there's a network issue - nothing will work! 
+```
 
 
+## 2. Check that all SFOL service are up and running
+```
+If these are down then communication to the PLC/OPC and interfaces to ERP will be down!
+```
+On the application server do:
 
-## SFOL Web
-* Try to browse to Shopfloor online at http://*ServerName*/SFOL/Login.aspx
-  * If you get something like this:
-
-        
-       ![image](https://user-images.githubusercontent.com/22542311/34260079-4ce4b360-e66d-11e7-9396-ffa6bb97019c.png)
-
-       this usually means that either:
-       * you browsed to the wrong server - make sure the <servername> in the URL is correct
-       * The server itself is down - PING or RDP to make sure
-       * The IIS on the server is down 
-
- * If you get something like this:
-![image](https://user-images.githubusercontent.com/22542311/34260266-f2415822-e66d-11e7-8253-3dc0d414d38d.png)
-
- This means that the web server is up but it encounters an error. If you browse from outside the server then the error is usually hidden (security reasons). If you RDP and browse again you'll usually see the actual error:
-        ![image](https://user-images.githubusercontent.com/22542311/34260375-6830461a-e66e-11e7-8fb4-fcdafbb7ec7c.png)
-
-   What this means usually is that either:
-   * The server that host SQL Server is down. PING or RDP to make sure
-   * The SQL Server service is down
-   * There a network issue between the Web Server and the SQL server. Ping from within to make sure.
-
-
-## SFOL Services/Components
-
-There are several services required for the operation of SFOL which are usually installed on the SFOL web server (Starts with Lighthouse):
+**Start->Run->services.msc**
 
 ![image](https://user-images.githubusercontent.com/22542311/34261057-9aae7c68-e670-11e7-89d3-58a041155a98.png)
 
-**Make sure that they are all running (unless one of them is explicitly disabled).**
+Everything that starts with **Lighthouse** has to be Running unless it is specifically disabled.
+
+If you are using an OPC server (Like Kepware - can be seen in the image above) - make sure that its services are running as well.
+
+## 3. Check that IIS is up and that the SFOL website is up
+```
+If these are down you will not be able to browse to SFOL and will probably get "Page Not Found"!
+```
+On the application server do:
+
+**Start->Run->services.msc**
+
+Make sure that the World Wide Web Publishing service is up.
+
+![image](https://user-images.githubusercontent.com/22542311/34290886-4dbd45b4-e702-11e7-8c1a-0c716c8dedf2.png)
 
 
-### UDI.NET Service
-Is responsible of running scheduled processes (in a way it's like a Windows Scheduler on Steroids).
-If it is down it is most likely that ERP interfaces will be down as well along with some other customer specific background processes - like OEE calculations, Shift generations and more.
+Go to IIS management by 
+**Start->Run->inetmgr**
 
-### OPC Client 
-Is responsible for reading and writing data from/To the OPC Server. 
-When the OPC Client is down nothing will be read or written from/To the OPC server. This also means that no OPC event based actions would be triggered.
-* There could be several OPC Client services - one for each plant. All should be up.
-* The OPC Client reads data and pushes it to an MSMQ (which is part of the OS)
-* Other parts of the application (Web, UDI) interact with the OPC client for writing values, via TCP/IP through a predefined port (usually this is 13000 +). So, there should be access to this IP and Port. To make sure you may use Telnet.
+Make sure that Default Web Site the hosts SFOL is started:
 
-### OPC Data Service
-Is responsible of peeking the MSMQs (to which data is written by the OPC clients) and writing them to the SQL Server plant database. It is also responsible for executing .NET OPC event actions.
+![image](https://user-images.githubusercontent.com/22542311/34290690-7e989a0e-e701-11e7-902e-edff8b3d0e34.png)
 
-### Print Manager
-TBD
+Also make sure that the sfol application pool is started:
 
+![image](https://user-images.githubusercontent.com/22542311/34290732-bd4984c0-e701-11e7-9253-f91ead2f75dd.png)
 
-## The support Dashboard
+## 4. Check that SQL Server is alive
+```
+If this is down nothing will work. you might be able to browse to SFOL and get a yellow error page!
+```
+On the database server:
 
-## Error/Audit Log
+**Start->Run->services.msc**
 
-## UDI Events
+![image](https://user-images.githubusercontent.com/22542311/34291142-8f5617de-e703-11e7-80e8-86702c4bbeae.png)
+
+Check that all the SQL Server services are running - except for the ones that are disabled
+
+Try connecting to the database using SSMS, preferably from the application server, and running some query.
