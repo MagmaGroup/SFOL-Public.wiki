@@ -1,5 +1,12 @@
 ## General
-This article contains data for 1st level troubleshooting of a SFOL environment.
+This article contains data for 1st level troubleshooting of a SFOL environment in case the system (or most of it) is down. For example:
+* You can't browse to SFOL at all
+* No ERP interface works for quite some time
+* There's no communication with the OPC/PLC at all
+* You can browse but **Nothing** works
+
+If you have a specific application issue (like a Batch or Part not downloaded from the ERP, etc,) there's no point of following this and restarting servers and services.
+ 
 
 ## 1. Know your servers
 Usually, there's one Database Server (Which only hosts SQL Server) and one Application/Web Server (Which hosts the web application and other services). 
