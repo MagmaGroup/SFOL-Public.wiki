@@ -6,10 +6,10 @@
 3. [**Production** environment](#production) - One IIS/UDI/OPC Server and one SQL Server
 
 ### Additional Requirements
-1. VPN
-2. User Accounts
-3. Label Printing (If applicable)
-4. Internet Access
+1. [VPN](#vpn)
+2. [User Accounts](#user-accounts)
+3. [Label Printing](#label-printing) (If applicable)
+4. [Internet Access](#internet-access)
 
 ## Production
 
