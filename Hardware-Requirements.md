@@ -1,8 +1,8 @@
 ## General
 The common requirement is:
 
-1. one **Build** server -IIS, UDI, OPC, SQL Server
-2. one **Test** server -IIS, UDI, OPC, SQL Server
+1. one [**Build** server](#build-and-test-not-stress-environments)  -IIS, UDI, OPC, SQL Server
+2. one [**Test** server](#build-and-test-not-stress-environments) -IIS, UDI, OPC, SQL Server
 3. **Production Environment** - One IIS/UDI/OPC Server and one SQL Server
 
 ## Produtcion
