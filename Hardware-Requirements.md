@@ -1,9 +1,14 @@
 ## General
-The common requirement is:
 
+### Servers - Usually 4 are required
 1. one [**Build** server](#build-and-test-not-stress-environments)  -IIS, UDI, OPC, SQL Server
 2. one [**Test** server](#build-and-test-not-stress-environments) -IIS, UDI, OPC, SQL Server
 3. [**Production** environment](#production) - One IIS/UDI/OPC Server and one SQL Server
+
+### Additional Requirements
+1. User Accounts
+2. Label Printing (If applicable)
+
 
 ## Production
 
@@ -38,4 +43,15 @@ As part of the development and testing process, two more environments are requir
 |Software|SQL Server 2014+ (may use developer free edition if available), IIS, MSMQ
 |.NET Framework|4.62|4.62||
 
-## Common case
+## User Accounts
+
+|username|Type|Purpose|Requirements|
+|--------|----|-------|------------|
+|sfolservice|Active Directory|The Service account for all SFOL components (IIS, UDI)|Member of the local Administrators group on every SFOL server
+
+
+## Label Printing
+
+### BarTender
+
+### Loftware
