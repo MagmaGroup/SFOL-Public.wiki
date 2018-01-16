@@ -6,9 +6,10 @@
 3. [**Production** environment](#production) - One IIS/UDI/OPC Server and one SQL Server
 
 ### Additional Requirements
-1. User Accounts
-2. Label Printing (If applicable)
-
+1. VPN
+2. User Accounts
+3. Label Printing (If applicable)
+4. Internet Access
 
 ## Production
 
@@ -43,15 +44,42 @@ As part of the development and testing process, two more environments are requir
 |Software|SQL Server 2014+ (may use developer free edition if available), IIS, MSMQ
 |.NET Framework|4.62|4.62||
 
+## VPN
+Some remote connection option should be provided that meets the following criteria as the action development work is done on Magma's computers (containing all the tools - VS, Prompt, etc.)
+
+1. Enable database access through SSMS - meaning port 1434 must be open in firewall
+2. Enable browsing to SFOL - meaning port 80 must be open in firewall
+3. Enable file access to the server using UNC paths
+4. Enable RDP to servers with multiple connections - as several team members work on a project normally
+5. Port 13000 must be open in firewall to enable OPC Client access
+
+
 ## User Accounts
 
 |username|Type|Purpose|Requirements|
 |--------|----|-------|------------|
 |sfolservice|Active Directory|The Service account for all SFOL components (IIS, UDI)|Member of the local Administrators group on every SFOL server
+||||Database administrator on SFOL SQL Server. DB_OWNER on each SFOL database.
+||||Full control on file systems on each SFOL server
+||||Full Control on MSMQ
+||||	Password must never expire
+|magma|Active Directory|Interactive uses for Magma's engineers|Member of the local Administrators group on every SFOL server
+||||Database administrator on SFOL SQL Server. DB_OWNER on each SFOL database.
+|sfol|SQL Server|Will be used to connect to the SFOL database through Microsoft SSMS from remote computers|Database administrator on SFOL SQL Server. DB_OWNER on each SFOL database 
 
 
 ## Label Printing
 
 ### BarTender
+1. BarTender must be installed on a separate server (not SFOL) that should have an OS which is capable of running .NET framework 4.62 (which means Server 2012+)
+2. **At this point - only the 32 bit version of BarTender is supported** 
+3. All network printers that will be used should be defined on this server for all users.
+4. It is up to you whether to create several such servers (for build/test/Production)
+
 
 ### Loftware
+
+## Internet Access
+In General, SFOL doesn't require a constant internet connection. However we will require internet connection for the downloading and activation of software (SFOL, Kepware, etc).
+
+SFOL is downloaded via FTP so port 21 should be open.
