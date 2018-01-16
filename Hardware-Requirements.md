@@ -1,7 +1,14 @@
 ## General
+The common requirement is:
+
+1. one **Build** server -IIS, UDI, OPC, SQL Server
+2. one **Test** server -IIS, UDI, OPC, SQL Server
+3. **Production Environment** - One IIS/UDI/OPC Server and one SQL Server
+
+## Produtcion
 
 The following table specifics the hardware and software requirements of a standard SFOL production environment.
-Requirements may change depending on the specific solution provided - for example if using a third party printing software like BarTender or Loftware - there might require another server.
+Requirements may change depending on the specific solution provided 
 
 ||Database Server|Web Server|Client PC|
 |-|--------------|----------|---------|
@@ -32,8 +39,3 @@ As part of the development and testing process, two more environments are requir
 |.NET Framework|4.62|4.62||
 
 ## Common case
-so a common scenario will require:
-* one build server - for web and database
-* one test server - for web and database
-* on production web server
-* one production database server
