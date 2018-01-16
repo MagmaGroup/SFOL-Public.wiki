@@ -3,9 +3,9 @@ The common requirement is:
 
 1. one [**Build** server](#build-and-test-not-stress-environments)  -IIS, UDI, OPC, SQL Server
 2. one [**Test** server](#build-and-test-not-stress-environments) -IIS, UDI, OPC, SQL Server
-3. **Production Environment** - One IIS/UDI/OPC Server and one SQL Server
+3. [**Production** environment](#Production) - One IIS/UDI/OPC Server and one SQL Server
 
-## Produtcion
+## Production
 
 The following table specifics the hardware and software requirements of a standard SFOL production environment.
 Requirements may change depending on the specific solution provided 
