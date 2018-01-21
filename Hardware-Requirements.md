@@ -23,13 +23,14 @@ Requirements may change depending on the specific solution provided
 |CPU cores|8|4|2
 |DISK|OS Disk 100GB|OS Disk 100 GB|Requirements for OS and IE|
 ||Data/Log Disk **preferably fast storage** * 200 GB|50 GB support disk|
-|Software|SQL Server 2014+ standard or enterprise edition|IIS, MSMQ|IE version 11.0**|
+|Software|SQL Server 2014/2016 *** standard or enterprise edition|IIS, MSMQ|IE version 11.0**|
 |.NET Framework|4.62|4.62||
 
 \* The speed of the disk is the bottleneck of the database performance (which is the bottleneck of the whole system) - physical server disks are usually not enough as the database gets bigger. you will need some SSD or enterprise storage solution.
 
 \** for SFOL version 7 (HTML 5.0) a webkit browser is required (i.e Chrome, Safari, Firefox, Edge)
 
+\*** - Collation for SQL Server must be **Latin1_General_CI_AS**
 
 ## Build and Test (not stress) environments
 As part of the development and testing process, two more environments are required - Build and Test. These environments are not used for stress therefore we may settle for a single server (for web and db) per environment which may have less resources. Software versions of OS and SQL must be the same as the production environment 
@@ -43,6 +44,8 @@ As part of the development and testing process, two more environments are requir
 ||Data/Log Disk **preferably fast storage** * 200 GB|
 |Software|SQL Server 2014+ (may use developer free edition if available), IIS, MSMQ
 |.NET Framework|4.62|4.62||
+
+\*** - Collation for SQL Server must be **Latin1_General_CI_AS**
 
 ## VPN
 Some remote connection option should be provided that meets the following criteria as the action development work is done on Magma's computers (containing all the tools - VS, Prompt, etc.)
