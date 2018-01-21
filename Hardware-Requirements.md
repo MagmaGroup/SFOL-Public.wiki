@@ -42,7 +42,7 @@ As part of the development and testing process, two more environments are requir
 |CPU cores|4|
 |DISK|OS Disk 100GB|
 ||Data/Log Disk **preferably fast storage** * 200 GB|
-|Software|SQL Server 2014+ (may use developer free edition if available), IIS, MSMQ
+|Software|SQL Server 2014/2016 (Same as production) (may use developer free edition if available), IIS, MSMQ
 |.NET Framework|4.62|4.62||
 
 \*** - Collation for SQL Server must be **Latin1_General_CI_AS**
