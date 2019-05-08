@@ -69,3 +69,11 @@ On the database server:
 Check that all the SQL Server services are running - except for the ones that are disabled
 
 Try connecting to the database using SSMS, preferably from the application server, and running some query.
+
+## 5. Interface Issues
+
+If this is an interface issue, Fr example: part does not exists, wo didn't past to SFOL etc..
+
+Know the interface method:
+1. the GET is by the costumer --> Check the errors in the holding table , if not contact the IT .
+ 
